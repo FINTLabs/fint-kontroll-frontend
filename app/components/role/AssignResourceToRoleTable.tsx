@@ -1,5 +1,5 @@
-import { Table, Tag } from '@navikt/ds-react';
-import React from 'react';
+import { Checkbox, CheckboxGroup, HStack, Table, Tag } from '@navikt/ds-react';
+import React, { useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router';
 import { TableSkeleton } from '~/components/common/Table/TableSkeleton';
 import { TablePagination } from '~/components/common/Table/TablePagination';
@@ -40,7 +40,7 @@ export const AssignResourceToRoleTable = ({
                     <Table.Row>
                         <Table.HeaderCell scope="col">Ressurs</Table.HeaderCell>
                         <Table.HeaderCell scope="col" align={'center'}></Table.HeaderCell>
-                        <Table.HeaderCell scope="col" align={'center'}>
+                        <Table.HeaderCell scope="col" align={'left'} style={{ width: '20%' }}>
                             Tildelinger
                         </Table.HeaderCell>
                     </Table.Row>
@@ -66,7 +66,7 @@ export const AssignResourceToRoleTable = ({
                                         </Tag>
                                     )}
                                 </Table.DataCell>
-                                <Table.DataCell align={'center'}>
+                                <Table.DataCell align={'left'}>
                                     {resource.assigned ? (
                                         <Tag
                                             variant="success"
@@ -76,6 +76,15 @@ export const AssignResourceToRoleTable = ({
                                             Er tildelt
                                         </Tag>
                                     ) : (
+                                        /*<CheckboxGroup
+                                            legend="Ressurser til tildeling"
+                                            hideLegend
+                                            size={'small'}
+                                            disabled={resource.status === 'PENDING_ACTIVE'}
+                                            onChange={() => setChecked(true)}
+                                        >
+                                            <Checkbox value={resource.id}>Tildel</Checkbox>
+                                        </CheckboxGroup>*/
                                         <AssignButton
                                             id={`assignResource-${resource.id}`}
                                             url={`${getConfirmRoleAssignmentUrl(roleId, resource.id, orgId)}${prepareQueryParams(searchParams)}`}
