@@ -102,7 +102,7 @@ jobs:
           start: npm start
           wait-on: 'http://localhost:3000/fintlabs-no'
           wait-on-timeout: 120
-          browser: chrome
+          browser: electron
 
 #  cypress-run:
 #    needs: install
