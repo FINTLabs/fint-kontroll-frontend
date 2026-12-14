@@ -54,7 +54,8 @@ export const InfoBox = ({
             width={'100%'}
             id={'info-box'}
             marginBlock={'space-28 space-28'}
-            className={`info-box ${isOpen ? 'open' : 'closed'}`}>
+            className={`info-box ${isOpen ? 'open' : 'closed'}`}
+        >
             <Box
                 paddingInline="space-32"
                 paddingBlock={
@@ -69,13 +70,15 @@ export const InfoBox = ({
                     borderColor: 'var(--red-primary)',
                 }}
                 borderWidth={'2'}
-                id="info-box">
+                id="info-box"
+            >
                 <VStack gap={'space-24'}>
                     <HStack
                         align={'center'}
                         justify={'center'}
                         gap={'space-32'}
-                        paddingInline={'space-32'}>
+                        paddingInline={'space-32'}
+                    >
                         <Heading size="large" level="1" style={{ color: 'var(--red-primary)' }}>
                             {title}
                         </Heading>
@@ -91,8 +94,9 @@ export const InfoBox = ({
                     <Box
                         paddingInline={{
                             xs: 'space-8',
-                            xl: maxColumns === 2 ? 'space-32 space-12' : 'space-14',
-                        }}>
+                            xl: maxColumns === 2 ? 'space-32 space-12' : 'space-12',
+                        }}
+                    >
                         <HGrid
                             ref={gridRef}
                             as={'ul'}
@@ -103,7 +107,8 @@ export const InfoBox = ({
                                 sm: 1,
                                 md: 2,
                                 '2xl': `repeat(${maxColumns}, minmax(auto, 1fr))`,
-                            }}>
+                            }}
+                        >
                             {visibleInfo.map(
                                 (item, index) =>
                                     item.value && (
@@ -111,12 +116,14 @@ export const InfoBox = ({
                                             <Heading
                                                 size="small"
                                                 level="3"
-                                                style={{ color: 'var(--red-primary)' }}>
+                                                style={{ color: 'var(--red-primary)' }}
+                                            >
                                                 {item.label}
                                             </Heading>
                                             <BodyShort
                                                 textColor={'subtle'}
-                                                style={{ wordBreak: 'break-word' }}>
+                                                style={{ wordBreak: 'break-word' }}
+                                            >
                                                 {item.value}
                                             </BodyShort>
                                         </VStack>
@@ -132,12 +139,14 @@ export const InfoBox = ({
                                                 <Heading
                                                     size="small"
                                                     level="3"
-                                                    style={{ color: 'var(--red-primary)' }}>
+                                                    style={{ color: 'var(--red-primary)' }}
+                                                >
                                                     {item.label}
                                                 </Heading>
                                                 <BodyShort
                                                     textColor={'subtle'}
-                                                    style={{ wordBreak: 'break-word' }}>
+                                                    style={{ wordBreak: 'break-word' }}
+                                                >
                                                     {item.value}
                                                 </BodyShort>
                                             </VStack>
@@ -153,7 +162,8 @@ export const InfoBox = ({
                                 width={'100%'}
                                 aria-expanded={isOpen ? 'true' : 'false'}
                                 align={'center'}
-                                marginBlock={'space-4'}>
+                                marginBlock={'space-4'}
+                            >
                                 <Button
                                     className={'info-box-accordion'}
                                     size={'small'}

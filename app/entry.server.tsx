@@ -7,11 +7,12 @@
 import { PassThrough } from 'node:stream';
 
 import type { EntryContext } from 'react-router';
-import { ServerRouter } from 'react-router';
+import { RouterContextProvider, ServerRouter } from 'react-router';
 import { createReadableStreamFromReadable } from '@react-router/node';
 import { renderToPipeableStream } from 'react-dom/server';
 import { server } from '../cypress/mocks/node';
 import { isbot } from 'isbot';
+import { cspNonceContext } from './context';
 
 //const ABORT_DELAY = 5_000;
 export const streamTimeout = 5000;
@@ -19,31 +20,34 @@ if (process.env.CYPRESS_TESTS === 'true') {
     server.listen();
 }
 
-type MyLoadContext = {
-    cspNonce: string;
-};
+export function createLoadContext(cspNonce: string) {
+    const context = new RouterContextProvider();
+    context.set(cspNonceContext, cspNonce);
+    return context;
+}
 
 export default function handleRequest(
     request: Request,
     responseStatusCode: number,
     responseHeaders: Headers,
     reactRouterContext: EntryContext,
-    loadContext: MyLoadContext
+    loadContext: RouterContextProvider
 ) {
+    const cspNonce = loadContext.get(cspNonceContext);
     return isbot(request.headers.get('user-agent'))
         ? handleBotRequest(
               request,
               responseStatusCode,
               responseHeaders,
               reactRouterContext,
-              loadContext
+              cspNonce
           )
         : handleBrowserRequest(
               request,
               responseStatusCode,
               responseHeaders,
               reactRouterContext,
-              loadContext
+              cspNonce
           );
 }
 
@@ -52,18 +56,14 @@ function handleBotRequest(
     responseStatusCode: number,
     responseHeaders: Headers,
     reactRouterContext: EntryContext,
-    loadContext: MyLoadContext
+    cspNonce: string
 ) {
     return new Promise((resolve, reject) => {
         let shellRendered = false;
         const { pipe, abort } = renderToPipeableStream(
-            <ServerRouter
-                context={reactRouterContext}
-                url={request.url}
-                nonce={loadContext.cspNonce}
-            />,
+            <ServerRouter context={reactRouterContext} url={request.url} nonce={cspNonce} />,
             {
-                nonce: loadContext.cspNonce,
+                nonce: cspNonce,
                 onAllReady() {
                     shellRendered = true;
                     const body = new PassThrough();
@@ -104,18 +104,14 @@ function handleBrowserRequest(
     responseStatusCode: number,
     responseHeaders: Headers,
     reactRouterContext: EntryContext,
-    loadContext: MyLoadContext
+    cspNonce: string
 ) {
     return new Promise((resolve, reject) => {
         let shellRendered = false;
         const { pipe, abort } = renderToPipeableStream(
-            <ServerRouter
-                context={reactRouterContext}
-                url={request.url}
-                nonce={loadContext.cspNonce}
-            />,
+            <ServerRouter context={reactRouterContext} url={request.url} nonce={cspNonce} />,
             {
-                nonce: loadContext.cspNonce,
+                nonce: cspNonce,
                 onShellReady() {
                     shellRendered = true;
                     const body = new PassThrough();

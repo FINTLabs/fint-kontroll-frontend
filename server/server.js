@@ -68,23 +68,28 @@ app.use(
     viteDevServer ? viteDevServer.middlewares : express.static('build/client')
 );
 
-const build = viteDevServer
-    ? () => viteDevServer.ssrLoadModule('virtual:react-router/server-build')
-    : await import('../build/server/index.js');
-
-/*app.all(`${BASE_PATH.replace(/\/$/, '')}(/!*)?`, createRequestHandler({ build }));*/
-
-app.all(
-    `${BASE_PATH.replace(/\/$/, '')}(/*)?`,
-    createRequestHandler({
+function createAppRequestHandler(build) {
+    return createRequestHandler({
         build,
-        getLoadContext(req, res) {
-            return {
-                cspNonce: res.locals.cspNonce,
-            };
+        getLoadContext(_req, res) {
+            // Use the context key from the same server build as the route loaders.
+            return build.entry.module.createLoadContext(res.locals.cspNonce);
         },
-    })
-);
+    });
+}
+
+const handleRequest = viteDevServer
+    ? async (req, res, next) => {
+          try {
+              const build = await viteDevServer.ssrLoadModule('virtual:react-router/server-build');
+              return createAppRequestHandler(build)(req, res, next);
+          } catch (error) {
+              next(error);
+          }
+      }
+    : createAppRequestHandler(await import('../build/server/index.js'));
+
+app.all(`${BASE_PATH.replace(/\/$/, '')}(/*)?`, handleRequest);
 
 app.listen(PORT, () => {
     logger.info('LOG_LEVEL', LOG_LEVEL);

@@ -28,6 +28,7 @@ import themeUrl from '~/novari-theme.css?url';
 import styles from '~/styles/main.css?url';
 import meStyles from '~/components/app-bar/appBar.css?url';
 import { MaintenancePage } from '~/components/common/MaintenancePage';
+import { cspNonceContext } from '~/context';
 
 export const meta: MetaFunction = () => {
     return [
@@ -70,7 +71,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
         me,
         source,
         basePath: BASE_PATH === '/' ? '' : BASE_PATH,
-        cspNonce: context.cspNonce,
+        cspNonce: context.get(cspNonceContext),
         maintenanceMode: maintenanceMode,
     };
 }
