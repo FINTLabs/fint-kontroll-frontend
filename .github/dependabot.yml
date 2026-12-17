@@ -6,9 +6,35 @@ updates:
     schedule:
       interval: "daily"
       timezone: "Europe/Oslo"
+    cooldown:
+      default-days: 7
   # Maintain dependencies for npm
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "daily"
       timezone: "Europe/Oslo"
+    cooldown:
+      default-days: 7
+  # Maintain dependencies for docker
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      timezone: "Europe/Oslo"
+    cooldown:
+      default-days: 7
+    groups:
+      # Group all react-router dependencies together
+      react-router:
+        patterns:
+          - "react-router*"
+          - "@react-router*"
+      navikt:
+        patterns:
+          - "@navikt/*"
+      eslint:
+        patterns:
+          - "eslint*"
+          - "@eslint*"
+          - "prettier"
