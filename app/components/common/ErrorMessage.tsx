@@ -4,6 +4,8 @@ import { Link, useLocation } from 'react-router';
 import { ErrorCopyButton } from '~/components/common/ErrorCopyButton';
 
 export const ErrorMessage = ({ error }: { error: any }) => {
+    const location = useLocation();
+
     if (!error?.message) {
         return (
             <VStack gap="space-4" align="start" marginBlock={'space-12 space-0'}>
@@ -19,8 +21,8 @@ export const ErrorMessage = ({ error }: { error: any }) => {
     }
     const isConnectionRefused = error?.message?.includes('ECONNREFUSED');
     const correlationId = error?.correlationId;
-    const location = useLocation();
-    const basePath = error.url.split('/').filter(Boolean)[2] ?? '';
+    const basePath =
+        typeof error.url === 'string' ? (error.url.split('/').filter(Boolean)[2] ?? '') : '';
     const errorUrl = location.pathname + location.search;
     const errorCode = error?.errorCode;
     const errorTime = error?.timestamp;
@@ -44,7 +46,8 @@ export const ErrorMessage = ({ error }: { error: any }) => {
                             marginBlock="space-4"
                             padding="space-12"
                             borderWidth="1"
-                            borderRadius={{ md: '8' }}>
+                            borderRadius={{ md: '8' }}
+                        >
                             <BodyShort>Feilkode: {errorCode}</BodyShort>
                             <BodyShort>Organisasjon: {basePath}</BodyShort>
                             <BodyShort>URL: {errorUrl}</BodyShort>

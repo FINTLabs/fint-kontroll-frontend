@@ -1,6 +1,5 @@
 // Discovers all query params and formats them. Returns a string prepared for insertion in an url.
 import { SetURLSearchParams } from 'react-router';
-import React from 'react';
 
 export const prepareQueryParams = (searchParams: URLSearchParams): string => {
     const search = searchParams.get('search');
@@ -47,25 +46,6 @@ export const prepareQueryParamsWithResponseCode = (searchParams: URLSearchParams
         .join('&');
 
     return queryParams ? `?${queryParams}` : '';
-};
-// search=value - Is the same as Name, but API specifies this instead of "name". Sets 'search' param to searchValue
-export const handleSearchFieldString = (
-    event: React.FormEvent<HTMLFormElement>,
-    setSearchParams: SetURLSearchParams,
-    searchValue: string
-) => {
-    setSearchParams((searchParams) => {
-        searchValue ? searchParams.set('search', searchValue) : searchParams.delete('search');
-        return searchParams;
-    });
-    event.preventDefault(); // Prevent refresh of page
-};
-// Clears queryparam: 'search'
-export const handleClearSearchFieldString = (setSearchParams: SetURLSearchParams) => {
-    setSearchParams((searchParameter) => {
-        searchParameter.delete('search');
-        return searchParameter;
-    });
 };
 // When any filter is changed, reset "page" query param
 export const filterResetPageParam = (

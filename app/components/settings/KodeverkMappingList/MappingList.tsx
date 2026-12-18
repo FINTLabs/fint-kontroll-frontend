@@ -9,10 +9,12 @@ export const MappingList = ({
     listItems,
     name,
     duplicateErrorText,
+    submitChangedOnly = false,
 }: {
     listItems: IKodeverkMappingList[];
     name: string;
     duplicateErrorText: string;
+    submitChangedOnly?: boolean;
 }) => {
     const [editing, setEditing] = useState<Record<number, boolean>>({});
     const [draftValues, setDraftValues] = useState<Record<number, string>>({});
@@ -152,7 +154,7 @@ export const MappingList = ({
                                         )}
                                     </Table.DataCell>
 
-                                    {isEditing && (
+                                    {isEditing && (!submitChangedOnly || isChanged) && (
                                         <>
                                             <input type="hidden" name="ids" value={id} />
                                             <input
