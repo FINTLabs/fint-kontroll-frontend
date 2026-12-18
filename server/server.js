@@ -93,5 +93,5 @@ app.all(`${BASE_PATH.replace(/\/$/, '')}(/*)?`, handleRequest);
 
 app.listen(PORT, () => {
     logger.info('LOG_LEVEL', LOG_LEVEL);
-    logger.info(`App listening on http://localhost:${PORT}${BASE_PATH.replace(/\/$/, '')}`);
+    logger.info(`App listening on http://localhost:${PORT}${BASE_PATH.replace(/\/$/, '')}/`);
 });

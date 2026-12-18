@@ -1,12 +1,7 @@
 import { Search as AkselSearch } from '@navikt/ds-react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Form, useSearchParams } from 'react-router';
 import { useLoadingState } from '~/utils/customHooks';
-import {
-    filterResetPageParam,
-    handleClearSearchFieldString,
-    handleSearchFieldString,
-} from '~/utils/searchParamsHelpers';
 
 type SearchInputProps = {
     label: string;
@@ -14,18 +9,33 @@ type SearchInputProps = {
 };
 
 export const Search = ({ label, id }: SearchInputProps) => {
-    const [searchString, setSearchString] = useState('');
     const [searchParams, setSearchParams] = useSearchParams();
+    const activeSearch = searchParams.get('search') ?? '';
+    const [searchString, setSearchString] = useState(activeSearch);
     const { searching } = useLoadingState();
-    const pageParam = searchParams.get('page');
+
+    useEffect(() => {
+        setSearchString(activeSearch);
+    }, [activeSearch]);
+
+    const updateSearch = (value: string) => {
+        const params = new URLSearchParams(searchParams);
+        if (value) {
+            params.set('search', value);
+        } else {
+            params.delete('search');
+        }
+        params.delete('page');
+        setSearchParams(params);
+    };
 
     return (
         <Form
             onSubmit={(event) => {
-                handleSearchFieldString(event, setSearchParams, searchString);
-                setSearchString(searchString);
-                filterResetPageParam(pageParam, setSearchParams);
-            }}>
+                event.preventDefault();
+                updateSearch(searchString);
+            }}
+        >
             <AkselSearch
                 role="search"
                 id={id}
@@ -34,9 +44,8 @@ export const Search = ({ label, id }: SearchInputProps) => {
                 variant="secondary"
                 value={searchString}
                 onChange={(event) => setSearchString(event)}
-                onClear={() => {
-                    handleClearSearchFieldString(setSearchParams);
-                }}>
+                onClear={() => updateSearch('')}
+            >
                 {' '}
                 <AkselSearch.Button loading={searching} />
             </AkselSearch>
