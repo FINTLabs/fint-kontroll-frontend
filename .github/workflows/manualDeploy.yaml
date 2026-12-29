@@ -195,7 +195,7 @@ jobs:
           kustomizationPath: 'kustomize/overlays/${{ inputs.environment }}/${{ inputs.org}}'
         id: bake
 
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           creds: "${{ secrets[format('AKS_{0}_FINT_GITHUB', steps.environment.outputs.result)] }}"
 
